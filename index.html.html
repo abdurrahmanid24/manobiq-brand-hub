@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>MANOBIQ — পাবলিক ডিজিটাল ব্র্যান্ড হাব</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (MANOBIQ Brand Colors + Showroom tonal hierarchy) */
+      --background: #FFFFFF;
+      --surface-container-low: #F0F4F7;
+      --surface-container: #E3EAEF;
+      --surface-container-high: #D6E0E7;
+
+      /* Ink */
+      --on-surface: #101D35;
+      --on-surface-variant: #435066;
+
+      /* Rules */
+      --outline: #B8C4D0;
+      --outline-variant: #DCE4EC;
+
+      /* Brand Accents */
+      --primary: #087E79;
+      --primary-hover: #06635F;
+      --on-primary: #FFFFFF;
+      --primary-container: #E4F3F2;
+      --on-primary-container: #06635F;
+
+      --secondary: #101D35;
+      --secondary-hover: #1A2D4F;
+      --on-secondary: #FFFFFF;
+      --secondary-container: #E8EEF5;
+      --on-secondary-container: #101D35;
+      --on-dark-muted: #C4D1E3;
+      --teal-on-dark: #5EEAD4;
+      --dark-card-surface: #172847;
+      --dark-card-border: #253A61;
+
+      --tertiary: #06635F;
+      --error: #B42318;
+      --on-error: #FFFFFF;
+      --error-container: #FEF3F2;
+
+      /* Data & diagram series */
+      --data-1: #087E79;
+      --data-2: #101D35;
+      --data-3: #2E6F95;
+      --data-4: #435066;
+      --data-context: #B8C4D0;
+
+      /* Semantic tokens */
+      --positive: #087E79;
+      --warning: #92400E;
+      --warning-container: #FEF3C7;
+      --focus: #087E79;
+
+      /* Typography */
+      --font-headline: 'Noto Sans Bengali', 'Inter', sans-serif;
+      --font-body: 'Noto Sans Bengali', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Effects */
+      --tile-shadow-hover: 0 10px 28px rgb(16 29 53 / 0.08);
+      --active-ring: 0 0 0 2px var(--primary);
+      --focus-ring: 0 0 0 3px var(--focus);
+      --hairline: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout containers */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .container-narrow {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .band {
+      padding-block: var(--space-2xl);
+      background-color: var(--background);
+    }
+
+    .band.alt {
+      background-color: var(--surface-container-low);
+    }
+
+    .band.navy {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Top Header Bar */
+    .site-header {
+      background-color: var(--background);
+      border-bottom: var(--hairline);
+      padding-block: var(--space-md);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-latin);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      line-height: 1;
+    }
+
+    .brand-hub-tag {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      line-height: 1.2;
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Logo SVG styling */
+    .mb-logo {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .mb-logo-bg { fill: var(--secondary); }
+    .mb-logo-m { stroke: var(--on-secondary); }
+    .mb-logo-b { stroke: var(--teal-on-dark); }
+
+    .mb-logo.on-dark .mb-logo-bg { fill: var(--dark-card-surface); }
+    .mb-logo.on-dark .mb-logo-m { stroke: var(--on-secondary); }
+    .mb-logo.on-dark .mb-logo-b { stroke: var(--teal-on-dark); }
+
+    /* Hero Section */
+    .hero-band {
+      padding-block: var(--space-2xl) var(--space-2xl);
+      background-color: var(--background);
+    }
+
+    .headline-stack {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-emblem-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+    }
+
+    .hero-category-text {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .hero-title-en {
+      font-family: var(--font-latin);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .hero-title-bn {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--primary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: var(--space-md) auto 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    .btn-subtle {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .btn-subtle:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* 30-Second Snapshot Grid inside Hero */
+    .snapshot-wrap {
+      margin-top: var(--space-2xl);
+    }
+
+    .snapshot-caption {
+      text-align: center;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-grid > *,
+    .card-grid-2 > *,
+    .card-grid-5 > * {
+      min-width: 0;
+    }
+
+    /* Showroom Borderless Tiles */
+    .tile {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 0;
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .band.alt .tile {
+      background-color: var(--background);
+    }
+
+    .tile-eyebrow {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-sm);
+    }
+
+    .tile-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+      line-height: 1.35;
+    }
+
+    .tile-text {
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto var(--space-xl);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .band.alt .section-kicker {
+      background-color: var(--background);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-lede {
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-md) auto 0;
+      line-height: 1.7;
+    }
+
+    /* About & Values */
+    .about-prose {
+      max-width: 65ch;
+      margin: 0 auto var(--space-xl);
+      text-align: left;
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .about-prose p {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+
+    .about-prose p + p {
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    .values-section {
+      margin-top: var(--space-xl);
+    }
+
+    .values-heading {
+      text-align: center;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+    }
+
+    .value-tile {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .value-index {
+      font-family: var(--font-latin);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+
+    .value-title {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .value-en {
+      font-family: var(--font-latin);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .value-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.55;
+    }
+
+    /* Interactive Five Divisions */
+    .division-card {
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .division-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tile-shadow-hover);
+      background-color: var(--background);
+    }
+
+    .division-card.is-selected {
+      background-color: var(--background);
+      box-shadow: var(--active-ring), var(--tile-shadow-hover);
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-md);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      flex-shrink: 0;
+    }
+
+    .division-card.is-selected .icon-badge {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .division-name {
+      font-family: var(--font-latin);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.25;
+    }
+
+    .division-sub {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+
+    .division-summary {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .status-pill {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .status-pill.future {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Division Spotlight Panel (Container query enabled) */
+    .spotlight-wrapper {
+      container-type: inline-size;
+      margin-top: var(--space-xl);
+    }
+
+    .spotlight-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @container (max-width: 680px) {
+      .spotlight-panel {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-lg);
+      }
+    }
+
+    .spotlight-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .spotlight-title {
+      font-family: var(--font-latin);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .spotlight-desc {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      line-height: 1.7;
+      max-width: 60ch;
+    }
+
+    .spotlight-note {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    .topic-box {
+      background-color: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+    }
+
+    .topic-box-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .topic-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .topic-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Philosophy Dark Band */
+    .philosophy-box {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .philosophy-kicker {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--teal-on-dark);
+      margin-bottom: var(--space-md);
+    }
+
+    .philosophy-quote {
+      font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-secondary);
+      margin: 0;
+    }
+
+    .philosophy-en {
+      font-family: var(--font-latin);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--teal-on-dark);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .philosophy-text {
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+      line-height: 1.75;
+      color: var(--on-dark-muted);
+      max-width: 58ch;
+      margin: var(--space-lg) auto 0;
+    }
+
+    /* What We Create */
+    .create-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .create-en {
+      font-family: var(--font-latin);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Future Vision Roadmap */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .roadmap-step {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Follow MANOBIQ Social Grid */
+    .social-tile {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border: 0;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .social-tile:hover {
+      transform: translateY(-2px);
+      background-color: var(--background);
+      box-shadow: var(--tile-shadow-hover);
+    }
+
+    .social-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: var(--space-sm);
+    }
+
+    .social-name {
+      font-family: var(--font-latin);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .social-handle {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      word-break: break-word;
+    }
+
+    .social-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .social-status.is-ready {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .inline-feedback {
+      margin: var(--space-md) auto 0;
+      max-width: 680px;
+      text-align: center;
+      font-size: 0.9375rem;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .inline-feedback[hidden] {
+      display: none;
+    }
+
+    /* Contact & Owner Tools */
+    .contact-card {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-email-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      color: var(--on-surface);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Collapsible Owner Customizer & Notion Guide */
+    .owner-details {
+      max-width: 820px;
+      margin: var(--space-xl) auto 0;
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .owner-summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .owner-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .owner-content {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      text-align: left;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .field-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: var(--control-border);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .field-input:focus {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .guide-list {
+      margin: var(--space-md) 0 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .owner-divider {
+      border: 0;
+      border-top: var(--hairline);
+      margin: var(--space-lg) 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      padding-block: var(--space-2xl);
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .footer-main {
+      font-family: var(--font-latin);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-secondary);
+      margin: 0;
+    }
+
+    .footer-sub {
+      font-family: var(--font-latin);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--teal-on-dark);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .footer-bn {
+      font-size: var(--label-size);
+      color: var(--on-dark-muted);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .footer-note {
+      font-size: 0.8125rem;
+      color: var(--on-dark-muted);
+      max-width: 56ch;
+      margin: var(--space-md) auto 0;
+    }
+
+    /* Subtle reveal animation (only opacity & transform) */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 640px) {
+      .container,
+      .container-narrow {
+        padding-inline: var(--space-md);
+      }
+      .band,
+      .hero-band {
+        padding-block: var(--space-xl);
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-nav {
+        width: 100%;
+        gap: var(--space-xs);
+      }
+      .tile,
+      .about-prose,
+      .contact-card {
+        padding: var(--space-lg);
+      }
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <svg class="mb-logo" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect class="mb-logo-bg" x="0" y="0" width="40" height="40" rx="10" />
+          <path class="mb-logo-m" d="M8 28V12L15 21L22 12V28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="mb-logo-b" d="M26 12H30.5C32.4 12 33.8 13.3 33.8 15.1C33.8 16.8 32.5 18 30.8 18.2C32.8 18.5 34.2 19.9 34.2 21.8C34.2 24 32.6 25.5 30.4 25.5H26V12Z" stroke-width="2.4" stroke-linejoin="round" />
+          <line class="mb-logo-b" x1="26" y1="18.4" x2="30.8" y2="18.4" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="brand-wordmark">MANOBIQ</span>
+        <span class="brand-hub-tag">ডিজিটাল ব্র্যান্ড হাব</span>
+      </div>
+
+      <nav class="header-nav" aria-label="প্রধান বিভাগসমূহ">
+        <a class="nav-link" href="#about">আমাদের সম্পর্কে</a>
+        <a class="nav-link" href="#divisions">পাঁচটি বিভাগ</a>
+        <a class="nav-link" href="#philosophy">দর্শন</a>
+        <a class="nav-link" href="#vision">ভবিষ্যৎ লক্ষ্য</a>
+        <a class="nav-link" href="#follow">অনুসরণ করুন</a>
+        <a class="nav-link" href="#contact">যোগাযোগ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero Section -->
+    <section id="hero" class="hero-band">
+      <div class="container">
+        <div class="headline-stack">
+          <div class="hero-emblem-wrap">
+            <svg class="mb-logo" width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect class="mb-logo-bg" x="0" y="0" width="40" height="40" rx="10" />
+              <path class="mb-logo-m" d="M8 28V12L15 21L22 12V28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path class="mb-logo-b" d="M26 12H30.5C32.4 12 33.8 13.3 33.8 15.1C33.8 16.8 32.5 18 30.8 18.2C32.8 18.5 34.2 19.9 34.2 21.8C34.2 24 32.6 25.5 30.4 25.5H26V12Z" stroke-width="2.4" stroke-linejoin="round" />
+              <line class="mb-logo-b" x1="26" y1="18.4" x2="30.8" y2="18.4" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span class="hero-category-text">জ্ঞান • মানব উন্নয়ন • প্রযুক্তি</span>
+          </div>
+
+          <h1 class="hero-title-en">Think Better. Live Smarter.</h1>
+          <p class="hero-title-bn">সুন্দরভাবে ভাবুন, বুদ্ধিমত্তার সাথে জীবন গড়ুন</p>
+          <p class="hero-lede">
+            জ্ঞান অন্বেষণ করুন, মানব মনের কার্যকারিতা বুঝুন, নিজের দক্ষতা উন্নত করুন এবং বুদ্ধিমান প্রযুক্তির বাস্তব সম্ভাবনা আবিষ্কার করুন।
+          </p>
+
+          <div class="hero-actions">
+            <a href="#divisions" class="btn-primary">
+              <span>MANOBIQ জানুন</span>
+              <i data-lucide="arrow-down" width="18" height="18" aria-hidden="true"></i>
+            </a>
+            <a href="#follow" class="btn-secondary">
+              <span>আমাদের যাত্রায় যুক্ত হোন</span>
+              <i data-lucide="compass" width="18" height="18" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 30-Second Brand Orientation -->
+        <div class="snapshot-wrap">
+          <p class="snapshot-caption">৩০ সেকেন্ডে MANOBIQ পরিচিতি</p>
+          <div class="card-grid">
+            <article class="tile">
+              <span class="tile-eyebrow">MANOBIQ কী?</span>
+              <h2 class="tile-title">জ্ঞান ও প্রযুক্তির সমন্বিত উদ্যোগ</h2>
+              <p class="tile-text">মানব উন্নয়ন, বিজ্ঞান, কার্যকর শিক্ষা ও কৃত্রিম বুদ্ধিমত্তা (AI) বিষয়ে স্পষ্ট ও নির্ভরযোগ্য জ্ঞানের একটি ডিজিটাল পরিচয়।</p>
+            </article>
+            <article class="tile">
+              <span class="tile-eyebrow">কেন তৈরি করা হয়েছে?</span>
+              <h2 class="tile-title">জটিল বিষয়কে সহজবোধ্য করতে</h2>
+              <p class="tile-text">গবেষণাভিত্তিক জ্ঞান ও আধুনিক প্রযুক্তির জটিল ধারণাগুলোকে সাধারণ মানুষের দৈনন্দিন জীবনে প্রয়োগযোগ্য করে তুলতে।</p>
+            </article>
+            <article class="tile">
+              <span class="tile-eyebrow">মূল ভিত্তি কী?</span>
+              <h2 class="tile-title">তথ্য, চিন্তা ও বাস্তব প্রয়োগ</h2>
+              <p class="tile-text">নির্ভুল তথ্য, সহজ ব্যাখ্যা এবং বাস্তব সমস্যা সমাধানে প্রযুক্তির দায়িত্বশীল ও কার্যকর ব্যবহার।</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: About MANOBIQ -->
+    <section id="about" class="band alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">ব্র্যান্ড পরিচিতি</span>
+          <h2 class="section-title">আমাদের সম্পর্কে (About Us)</h2>
+          <p class="section-lede">
+            জ্ঞান, মানব উন্নয়ন এবং প্রযুক্তিকে একসূত্রে গেঁথে মানুষের চিন্তা ও কাজের মান উন্নত করাই MANOBIQ-এর মূল প্রচেষ্টা।
+          </p>
+        </div>
+
+        <div class="about-prose">
+          <p>
+            <strong>MANOBIQ</strong> হলো মানব উন্নয়ন, শিক্ষা, বিজ্ঞান এবং কৃত্রিম বুদ্ধিমত্তার ওপর নিবদ্ধ একটি আধুনিক জ্ঞান ও প্রযুক্তি উদ্যোগ।
+          </p>
+          <p>
+            আমাদের মূল উদ্দেশ্য হলো জটিল জ্ঞানকে সহজ, কার্যকর এবং সবার জন্য সহজলভ্য করে তোলা—যাতে যে কেউ তথ্যকে কেবল মুখস্থ না করে বুঝে এবং বাস্তব জীবনে কাজে লাগাতে পারেন।
+          </p>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="tile">
+            <span class="tile-eyebrow">দূরদৃষ্টি (Brand Vision)</span>
+            <h3 class="tile-title">সচেতন ও বুদ্ধিদীপ্ত মানুষ গড়ে তোলা</h3>
+            <p class="tile-text">
+              মানুষকে জ্ঞান, বিজ্ঞান, প্রযুক্তি ও কার্যকর শিক্ষার মাধ্যমে আরও দক্ষ, সচেতন এবং বুদ্ধিদীপ্ত হতে সাহায্য করা।
+            </p>
+          </article>
+          <article class="tile">
+            <span class="tile-eyebrow">লক্ষ্য (Brand Mission)</span>
+            <h3 class="tile-title">সহজ ব্যাখ্যা ও প্রযুক্তির বাস্তব প্রয়োগ</h3>
+            <p class="tile-text">
+              জটিল বিষয় সহজভাবে ব্যাখ্যা করা, গবেষণাভিত্তিক জ্ঞান ছড়িয়ে দেওয়া এবং মানুষের বাস্তব সমস্যা সমাধানে প্রযুক্তি ও AI ব্যবহার করা।
+            </p>
+          </article>
+        </div>
+
+        <!-- 5 Brand Values -->
+        <div class="values-section">
+          <h3 class="values-heading">আমাদের পাঁচটি মূল মূল্যবোধ</h3>
+          <div class="card-grid-5">
+            <article class="value-tile">
+              <span class="value-index">০১</span>
+              <h4 class="value-title">নির্ভুল তথ্য</h4>
+              <span class="value-en">Accuracy</span>
+              <p class="value-desc">গবেষণা ও যাচাইকৃত তথ্যের ওপর ভিত্তি করে প্রতিটি বিষয় উপস্থাপন।</p>
+            </article>
+            <article class="value-tile">
+              <span class="value-index">০২</span>
+              <h4 class="value-title">সহজ ব্যাখ্যা</h4>
+              <span class="value-en">Simplicity</span>
+              <p class="value-desc">কঠিন ও প্রযুক্তিগত ধারণাকে প্রাঞ্জল ও স্পষ্ট ভাষায় তুলে ধরা।</p>
+            </article>
+            <article class="value-tile">
+              <span class="value-index">০৩</span>
+              <h4 class="value-title">নতুনত্ব</h4>
+              <span class="value-en">Innovation</span>
+              <p class="value-desc">সমসাময়িক বিজ্ঞান, শিক্ষা ও AI-এর নতুন সম্ভাবনাকে গ্রহণ করা।</p>
+            </article>
+            <article class="value-tile">
+              <span class="value-index">০৪</span>
+              <h4 class="value-title">স্বচ্ছতা</h4>
+              <span class="value-en">Transparency</span>
+              <p class="value-desc">বাস্তবসম্মত তথ্য পরিবেশন এবং অতিরঞ্জনহীন স্পষ্ট অবস্থান।</p>
+            </article>
+            <article class="value-tile">
+              <span class="value-index">০৫</span>
+              <h4 class="value-title">বাস্তব উপকারিতা</h4>
+              <span class="value-en">Practical Value</span>
+              <p class="value-desc">এমন জ্ঞান ও সমাধান যা বাস্তব জীবন ও কাজে সরাসরি ভূমিকা রাখে।</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Our Five Divisions -->
+    <section id="divisions" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">প্রধান কাঠামো</span>
+          <h2 class="section-title">আমাদের পাঁচটি প্রধান বিভাগ</h2>
+          <p class="section-lede">
+            মানব মন থেকে শুরু করে কৃত্রিম বুদ্ধিমত্তা—প্রতিটি বিভাগ একটি নির্দিষ্ট ক্ষেত্রে গভীর ও কার্যকর জ্ঞান তুলে ধরে। বিস্তারিত দেখতে যেকোনো কার্ডে ক্লিক করুন।
+          </p>
+        </div>
+
+        <div class="card-grid-5">
+          <button type="button" class="division-card is-selected" data-division="mind" onclick="selectDivision('mind')" aria-pressed="true">
+            <span class="icon-badge"><i data-lucide="brain" width="22" height="22" aria-hidden="true"></i></span>
+            <h3 class="division-name">MANOBIQ Mind</h3>
+            <span class="division-sub">মন ও আচরণ বিজ্ঞান</span>
+            <p class="division-summary">মস্তিষ্ক, মনোবিজ্ঞান, অভ্যাস, নিউরোপ্লাস্টিসিটি এবং মানব আচরণ।</p>
+            <span class="status-pill">কনটেন্ট বিভাগ</span>
+          </button>
+
+          <button type="button" class="division-card" data-division="learn" onclick="selectDivision('learn')" aria-pressed="false">
+            <span class="icon-badge"><i data-lucide="book-open" width="22" height="22" aria-hidden="true"></i></span>
+            <h3 class="division-name">MANOBIQ Learn</h3>
+            <span class="division-sub">কার্যকর শিক্ষা ও মেধা</span>
+            <p class="division-summary">শেখার দক্ষতা, স্মৃতিশক্তি, সমালোচনামূলক চিন্তা এবং আধুনিক শিক্ষা।</p>
+            <span class="status-pill">কনটেন্ট বিভাগ</span>
+          </button>
+
+          <button type="button" class="division-card" data-division="life" onclick="selectDivision('life')" aria-pressed="false">
+            <span class="icon-badge"><i data-lucide="target" width="22" height="22" aria-hidden="true"></i></span>
+            <h3 class="division-name">MANOBIQ Life</h3>
+            <span class="division-sub">জীবন ও উৎপাদনশীলতা</span>
+            <p class="division-summary">ব্যক্তিগত উন্নয়ন, উৎপাদনশীলতা, লক্ষ্য নির্ধারণ এবং সিদ্ধান্ত গ্রহণ।</p>
+            <span class="status-pill">কনটেন্ট বিভাগ</span>
+          </button>
+
+          <button type="button" class="division-card" data-division="ai" onclick="selectDivision('ai')" aria-pressed="false">
+            <span class="icon-badge"><i data-lucide="cpu" width="22" height="22" aria-hidden="true"></i></span>
+            <h3 class="division-name">MANOBIQ AI</h3>
+            <span class="division-sub">বুদ্ধিমান প্রযুক্তি ও অটোমেশন</span>
+            <p class="division-summary">কৃত্রিম বুদ্ধিমত্তা, AI এজেন্ট, অটোমেশন এবং ব্যবহারিক AI টিউটোরিয়াল।</p>
+            <span class="status-pill">কনটেন্ট ও গাইড</span>
+          </button>
+
+          <button type="button" class="division-card" data-division="labs" onclick="selectDivision('labs')" aria-pressed="false">
+            <span class="icon-badge"><i data-lucide="flask-conical" width="22" height="22" aria-hidden="true"></i></span>
+            <h3 class="division-name">MANOBIQ Labs</h3>
+            <span class="division-sub">ভবিষ্যৎ প্রযুক্তি ও পণ্য</span>
+            <p class="division-summary">ভবিষ্যতের AI টুলস, ওয়েব অ্যাপ্লিকেশন, মোবাইল অ্যাপ ও ডিজিটাল প্রোডাক্ট।</p>
+            <span class="status-pill future">ভবিষ্যৎ উদ্যোগ</span>
+          </button>
+        </div>
+
+        <!-- Adjacent Division Spotlight Panel -->
+        <div class="spotlight-wrapper">
+          <div id="division-spotlight" class="spotlight-panel" aria-live="polite">
+            <div>
+              <p id="spotlight-kicker" class="spotlight-label">নির্বাচিত বিভাগ • মন ও আচরণ বিজ্ঞান</p>
+              <h3 id="spotlight-title" class="spotlight-title">MANOBIQ Mind</h3>
+              <p id="spotlight-desc" class="spotlight-desc">
+                মানুষ কীভাবে চিন্তা করে, কীভাবে অভ্যাস গড়ে ওঠে এবং মস্তিষ্ক কীভাবে নতুন পরিবেশ ও অভিজ্ঞতার সাথে নিজেকে বদলে নেয়—তা সহজ বৈজ্ঞানিক ভাষায় ব্যাখ্যা করাই এই বিভাগের মূল কাজ।
+              </p>
+              <div id="spotlight-note" class="spotlight-note">
+                <strong>মূল উদ্দেশ্য:</strong> নিজের মন, মনোযোগ ও আচরণের পেছনের বিজ্ঞান বুঝে আরও সচেতন সিদ্ধান্ত নেওয়া।
+              </div>
+            </div>
+            <div class="topic-box">
+              <h4 class="topic-box-title">এই বিভাগের মূল আলোচ্য বিষয়</h4>
+              <ul id="spotlight-topics" class="topic-list">
+                <li class="topic-item"><span class="topic-dot" aria-hidden="true"></span><span>মস্তিষ্কের কার্যকারিতা ও নিউরোপ্লাস্টিসিটি</span></li>
+                <li class="topic-item"><span class="topic-dot" aria-hidden="true"></span><span>মনোবিজ্ঞান ও চিন্তার ধরন</span></li>
+                <li class="topic-item"><span class="topic-dot" aria-hidden="true"></span><span>টেকসই অভ্যাস গঠন ও পরিবর্তন</span></li>
+                <li class="topic-item"><span class="topic-dot" aria-hidden="true"></span><span>মানব আচরণ বিশ্লেষণ</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Our Philosophy -->
+    <section id="philosophy" class="band navy">
+      <div class="container">
+        <div class="philosophy-box">
+          <span class="philosophy-kicker">আমাদের দর্শন • Our Philosophy</span>
+          <h2 class="philosophy-quote">“জ্ঞান যেন বাস্তব অগ্রগতি তৈরি করে।”</h2>
+          <p class="philosophy-en">Knowledge Should Create Progress.</p>
+          <p class="philosophy-text">
+            আমরা বিশ্বাস করি, শেখা মানে কেবল তথ্য সংগ্রহ করা নয়; বরং বিষয়টি গভীরভাবে বোঝা, সমালোচনামূলকভাবে চিন্তা করা এবং বাস্তব জীবনের উন্নতিতে জ্ঞানকে সঠিকভাবে প্রয়োগ করা।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: What We Create -->
+    <section id="create" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">আমাদের কর্মক্ষেত্র</span>
+          <h2 class="section-title">আমরা কী তৈরি করি</h2>
+          <p class="section-lede">
+            মানুষের শেখা ও বাস্তব কাজের দক্ষতা বাড়াতে MANOBIQ চারটি প্রধান ক্ষেত্রে কাজ করার লক্ষ্য নিয়ে এগোচ্ছে।
+          </p>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="tile create-tile">
+            <span class="icon-badge"><i data-lucide="file-text" width="22" height="22" aria-hidden="true"></i></span>
+            <h3 class="tile-title">শিক্ষামূলক কনটেন্ট</h3>
+            <span class="create-en">Educational Content</span>
+            <p class="tile-text">মনোবিজ্ঞান, শেখার কৌশল, ব্যক্তিগত উন্নয়ন ও প্রযুক্তি বিষয়ে সহজবোধ্য প্রবন্ধ, ব্যাখ্যামূলক গাইড এবং কাঠামোগত ধারণা।</p>
+          </article>
+
+          <article class="tile create-tile">
+            <span class="icon-badge"><i data-lucide="microscope" width="22" height="22" aria-hidden="true"></i></span>
+            <h3 class="tile-title">গবেষণাভিত্তিক বিশ্লেষণ</h3>
+            <span class="create-en">Research-Based Insights</span>
+            <p class="tile-text">বৈজ্ঞানিক তথ্য ও নির্ভরযোগ্য উৎস বিশ্লেষণ করে দৈনন্দিন জীবনে প্রয়োগযোগ্য স্পষ্ট ও নির্ভুল অন্তর্দৃষ্টি তুলে ধরা।</p>
+          </article>
+
+          <article class="tile create-tile">
+            <span class="icon-badge"><i data-lucide="workflow" width="22" height="22" aria-hidden="true"></i></span>
+            <h3 class="tile-title">AI ও অটোমেশন সমাধান</h3>
+            <span class="create-en">AI &amp; Automation Solutions</span>
+            <p class="tile-text">কৃত্রিম বুদ্ধিমত্তা, AI এজেন্ট এবং অটোমেশনের ব্যবহারিক টিউটোরিয়াল ও সহজ কাঠামো—যাতে প্রযুক্তি সবার কাজে আসে।</p>
+          </article>
+
+          <article class="tile create-tile">
+            <span class="icon-badge"><i data-lucide="layers" width="22" height="22" aria-hidden="true"></i></span>
+            <h3 class="tile-title">ডিজিটাল লার্নিং প্রোডাক্ট</h3>
+            <span class="create-en">Digital Learning Products (পরিকল্পনাধীন উদ্যোগ)</span>
+            <p class="tile-text">ভবিষ্যতে MANOBIQ Labs-এর অধীনে মানুষের শেখা ও উৎপাদনশীলতা সহায়ক ওয়েব, মোবাইল ও AI টুলস তৈরির দীর্ঘমেয়াদি পরিকল্পনা।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Our Future Vision -->
+    <section id="vision" class="band alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">ভবিষ্যৎ রূপরেখা • Our Future Vision</span>
+          <h2 class="section-title">একটি বুদ্ধিদীপ্ত ভবিষ্যৎ বিনির্মাণ</h2>
+          <p class="section-lede">
+            <strong>Building a Smarter Future.</strong> — MANOBIQ এমন একটি বৈশ্বিক জ্ঞান ও প্রযুক্তি প্ল্যাটফর্মে পরিণত হতে চায়, যা মানুষকে আরও ভালোভাবে শিখতে, বুদ্ধিমত্তার সাথে চিন্তা করতে এবং প্রযুক্তিকে আরও কার্যকরভাবে ব্যবহার করতে সাহায্য করবে।
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-step">
+            <span class="step-badge">ধাপ ১ • বর্তমান মনোযোগ</span>
+            <h3 class="tile-title">নির্ভরযোগ্য জ্ঞানভিত্তি তৈরি</h3>
+            <p class="tile-text">Mind, Learn এবং Life বিভাগের মাধ্যমে গবেষণাভিত্তিক, সহজবোধ্য ও কার্যকর শিক্ষামূলক কনটেন্ট মানুষের কাছে পৌঁছে দেওয়া।</p>
+          </article>
+          <article class="roadmap-step">
+            <span class="step-badge">ধাপ ২ • প্রযুক্তি বিস্তার</span>
+            <h3 class="tile-title">ব্যবহারিক AI ও অটোমেশন শিক্ষা</h3>
+            <p class="tile-text">MANOBIQ AI-এর মাধ্যমে শিক্ষার্থী ও পেশাজীবীদের জন্য আধুনিক AI, এজেন্ট ও ওয়ার্কফ্লো অটোমেশনের সহজ গাইড তৈরি।</p>
+          </article>
+          <article class="roadmap-step">
+            <span class="step-badge">ধাপ ৩ • দীর্ঘমেয়াদি স্বপ্ন</span>
+            <h3 class="tile-title">MANOBIQ Labs ও বৈশ্বিক প্ল্যাটফর্ম</h3>
+            <p class="tile-text">ভবিষ্যতে নিজস্ব ডিজিটাল লার্নিং সিস্টেম, ওয়েব/মোবাইল অ্যাপ ও সহায়ক AI টুলস তৈরি—যা বর্তমানে গবেষণা ও পরিকল্পনার পর্যায়ে রয়েছে।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Follow MANOBIQ -->
+    <section id="follow" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">কনটেন্ট ও কমিউনিটি</span>
+          <h2 class="section-title">MANOBIQ-কে অনুসরণ করুন</h2>
+          <p class="section-lede">
+            নিচের প্ল্যাটফর্মগুলোতে MANOBIQ-এর কনটেন্ট প্রকাশিত হবে। স্বচ্ছতা বজায় রাখতে কোনো ভুয়া লিংক দেওয়া হয়নি—অফিশিয়াল অ্যাকাউন্ট যুক্ত হওয়ার সাথে সাথে প্রতিটি প্লেসহোল্ডার হালনাগাদ করা হবে।
+          </p>
+        </div>
+
+        <div class="card-grid-5">
+          <button type="button" class="social-tile" onclick="showSocialNote('facebook')">
+            <div class="social-head">
+              <span class="icon-badge"><i data-lucide="share-2" width="20" height="20" aria-hidden="true"></i></span>
+              <span id="status-facebook" class="social-status">প্লেসহোল্ডার</span>
+            </div>
+            <span class="social-name">Facebook</span>
+            <span id="handle-facebook" class="social-handle">[Facebook লিংক যুক্ত করা হবে]</span>
+          </button>
+
+          <button type="button" class="social-tile" onclick="showSocialNote('youtube')">
+            <div class="social-head">
+              <span class="icon-badge"><i data-lucide="play-circle" width="20" height="20" aria-hidden="true"></i></span>
+              <span id="status-youtube" class="social-status">প্লেসহোল্ডার</span>
+            </div>
+            <span class="social-name">YouTube</span>
+            <span id="handle-youtube" class="social-handle">[YouTube লিংক যুক্ত করা হবে]</span>
+          </button>
+
+          <button type="button" class="social-tile" onclick="showSocialNote('instagram')">
+            <div class="social-head">
+              <span class="icon-badge"><i data-lucide="camera" width="20" height="20" aria-hidden="true"></i></span>
+              <span id="status-instagram" class="social-status">প্লেসহোল্ডার</span>
+            </div>
+            <span class="social-name">Instagram</span>
+            <span id="handle-instagram" class="social-handle">[Instagram লিংক যুক্ত করা হবে]</span>
+          </button>
+
+          <button type="button" class="social-tile" onclick="showSocialNote('tiktok')">
+            <div class="social-head">
+              <span class="icon-badge"><i data-lucide="clapperboard" width="20" height="20" aria-hidden="true"></i></span>
+              <span id="status-tiktok" class="social-status">প্লেসহোল্ডার</span>
+            </div>
+            <span class="social-name">TikTok</span>
+            <span id="handle-tiktok" class="social-handle">[TikTok লিংক যুক্ত করা হবে]</span>
+          </button>
+
+          <button type="button" class="social-tile" onclick="showSocialNote('linkedin')">
+            <div class="social-head">
+              <span class="icon-badge"><i data-lucide="briefcase" width="20" height="20" aria-hidden="true"></i></span>
+              <span id="status-linkedin" class="social-status">প্লেসহোল্ডার</span>
+            </div>
+            <span class="social-name">LinkedIn</span>
+            <span id="handle-linkedin" class="social-handle">[LinkedIn লিংক যুক্ত করা হবে]</span>
+          </button>
+        </div>
+
+        <div id="social-feedback" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <!-- Section 8: Contact & Hub Owner Placeholder Manager -->
+    <section id="contact" class="band alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">যোগাযোগ ও শেয়ার</span>
+          <h2 class="section-title">যোগাযোগ করুন</h2>
+          <p class="section-lede">
+            জ্ঞান, শিক্ষা ও প্রযুক্তিনির্ভর যেকোনো সহযোগিতা বা অনুসন্ধানের জন্য অফিশিয়াল ইমেইল যুক্ত হওয়ার পর এখান থেকে সরাসরি যোগাযোগ করা যাবে।
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <span class="tile-eyebrow">অফিশিয়াল যোগাযোগের ঠিকানা</span>
+          <div class="contact-email-box">
+            <i data-lucide="mail" width="20" height="20" aria-hidden="true"></i>
+            <span id="display-email">[অফিশিয়াল ইমেইল যুক্ত করা হবে — Placeholder]</span>
+          </div>
+
+          <div class="contact-actions">
+            <button type="button" class="btn-primary" onclick="copyBrandSummary()">
+              <i data-lucide="copy" width="18" height="18" aria-hidden="true"></i>
+              <span>ব্র্যান্ড পরিচিতি কপি করুন</span>
+            </button>
+          </div>
+          <div id="copy-feedback" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <!-- Collapsible Owner Customizer & Placeholder Checklist -->
+        <details class="owner-details">
+          <summary class="owner-summary">
+            <span>ব্র্যান্ড মালিকের জন্য: প্লেসহোল্ডার সম্পাদনা ও Notion প্রকাশনা নির্দেশিকা</span>
+            <i data-lucide="chevron-down" width="20" height="20" aria-hidden="true"></i>
+          </summary>
+          <div class="owner-content">
+            <p class="tile-text">
+              পাবলিকভাবে শেয়ার করার আগে নিচের প্লেসহোল্ডারগুলোতে আসল তথ্য বসিয়ে পরীক্ষা করে দেখতে পারেন। আপনার দেওয়া তথ্য এই ব্র্যান্ড হাবের উপরের বিভাগগুলোতে তাৎক্ষণিক প্রদর্শিত হবে।
+            </p>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="input-email">যোগাযোগের ইমেইল (Email)</label>
+                <input id="input-email" class="field-input" type="email" oninput="saveHubPlaceholders()" placeholder="যেমন: contact@example.com">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-facebook">Facebook হ্যান্ডেল বা ঠিকানা</label>
+                <input id="input-facebook" class="field-input" type="text" oninput="saveHubPlaceholders()" placeholder="যেমন: @manobiq.official">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-youtube">YouTube চ্যানেল হ্যান্ডেল</label>
+                <input id="input-youtube" class="field-input" type="text" oninput="saveHubPlaceholders()" placeholder="যেমন: @manobiq">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-instagram">Instagram হ্যান্ডেল</label>
+                <input id="input-instagram" class="field-input" type="text" oninput="saveHubPlaceholders()" placeholder="যেমন: @manobiq">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-tiktok">TikTok হ্যান্ডেল</label>
+                <input id="input-tiktok" class="field-input" type="text" oninput="saveHubPlaceholders()" placeholder="যেমন: @manobiq">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-linkedin">LinkedIn পেজ নাম বা ঠিকানা</label>
+                <input id="input-linkedin" class="field-input" type="text" oninput="saveHubPlaceholders()" placeholder="যেমন: MANOBIQ Official">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="reset-placeholders-btn" class="btn-subtle" onclick="resetHubPlaceholders(this)">
+                <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+                <span>প্লেসহোল্ডার রিসেট করুন</span>
+              </button>
+              <span id="save-status" class="tile-text" aria-live="polite"></span>
+            </div>
+
+            <hr class="owner-divider">
+
+            <h3 class="tile-title">প্রকাশের আগে করণীয় প্লেসহোল্ডার তালিকা</h3>
+            <ul class="guide-list">
+              <li><strong>Social Media অ্যাকাউন্ট (৫টি):</strong> Facebook, YouTube, Instagram, TikTok এবং LinkedIn-এর আসল প্রোফাইল তৈরি হলেই কেবল লিংক যুক্ত করুন।</li>
+              <li><strong>যোগাযোগের ইমেইল:</strong> অফিশিয়াল ব্র্যান্ড ইমেইল ঠিকানা যুক্ত করুন (ব্যক্তিগত বা গোপন তথ্য প্রকাশ করবেন না)।</li>
+              <li><strong>Notion-এ সেটআপ ও পাবলিশ:</strong> একটি একক Notion পেজে এই ৮টি বিভাগ সাজিয়ে <em>Share → Publish to web</em> চালু করুন; কোনো লগইন ছাড়াই যে কেউ মোবাইল ও ডেস্কটপে দেখতে পারবেন।</li>
+              <li><strong>স্বচ্ছতা নীতি:</strong> কোনো প্রোডাক্ট তৈরি হওয়ার আগে সেটিকে চলমান সেবা হিসেবে লিখবেন না—MANOBIQ Labs সর্বদা ভবিষ্যৎ উদ্যোগ হিসেবেই উল্লেখ থাকবে।</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">
+        <svg class="mb-logo on-dark" width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect class="mb-logo-bg" x="0" y="0" width="40" height="40" rx="10" />
+          <path class="mb-logo-m" d="M8 28V12L15 21L22 12V28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="mb-logo-b" d="M26 12H30.5C32.4 12 33.8 13.3 33.8 15.1C33.8 16.8 32.5 18 30.8 18.2C32.8 18.5 34.2 19.9 34.2 21.8C34.2 24 32.6 25.5 30.4 25.5H26V12Z" stroke-width="2.4" stroke-linejoin="round" />
+          <line class="mb-logo-b" x1="26" y1="18.4" x2="30.8" y2="18.4" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <p class="footer-main">MANOBIQ — Think Better. Live Smarter.</p>
+      <p class="footer-sub">Knowledge • Intelligence • Technology</p>
+      <p class="footer-bn">জ্ঞান • বুদ্ধিমত্তা • প্রযুক্তি</p>
+      <p class="footer-note">
+        MANOBIQ-এর একক পাবলিক ডিজিটাল ব্র্যান্ড প্রোফাইল। কেবল নির্ভুল, স্বচ্ছ এবং বাস্তবমুখী জ্ঞান ও প্রযুক্তি উদ্যোগ উপস্থাপনের জন্য নির্মিত।
+      </p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const DIVISIONS_DATA = {
+      mind: {
+        kicker: `নির্বাচিত বিভাগ • মন ও আচরণ বিজ্ঞান`,
+        title: `MANOBIQ Mind`,
+        desc: `মানুষ কীভাবে চিন্তা করে, কীভাবে অভ্যাস গড়ে ওঠে এবং মস্তিষ্ক কীভাবে নতুন পরিবেশ ও অভিজ্ঞতার সাথে নিজেকে বদলে নেয়—তা সহজ বৈজ্ঞানিক ভাষায় ব্যাখ্যা করাই এই বিভাগের মূল কাজ।`,
+        note: `মূল উদ্দেশ্য: নিজের মন, মনোযোগ ও আচরণের পেছনের বিজ্ঞান বুঝে আরও সচেতন সিদ্ধান্ত নেওয়া।`,
+        topics: [
+          `মস্তিষ্কের কার্যকারিতা ও নিউরোপ্লাস্টিসিটি`,
+          `মনোবিজ্ঞান ও চিন্তার ধরন`,
+          `টেকসই অভ্যাস গঠন ও পরিবর্তন`,
+          `মানব আচরণ বিশ্লেষণ`
+        ]
+      },
+      learn: {
+        kicker: `নির্বাচিত বিভাগ • কার্যকর শিক্ষা ও মেধা`,
+        title: `MANOBIQ Learn`,
+        desc: `শুধু বেশি সময় পড়া নয়, বরং বৈজ্ঞানিক পদ্ধতিতে দ্রুত ও গভীরভাবে শেখার কৌশল, স্মৃতিশক্তি শক্তিশালী করা এবং সমালোচনামূলক চিন্তাধারা গড়ে তোলার ওপর এই বিভাগ কাজ করে।`,
+        note: `মূল উদ্দেশ্য: তথ্য মুখস্থ করার বদলে বিষয়বস্তু গভীরভাবে বোঝা ও দীর্ঘমেয়াদে মনে রাখা।`,
+        topics: [
+          `কার্যকর শেখার কৌশল (Learning Skills)`,
+          `স্মৃতিশক্তি ও রিটেনশন পদ্ধতি`,
+          `সমালোচনামূলক চিন্তা (Critical Thinking)`,
+          `আধুনিক শিক্ষার দৃষ্টিভঙ্গি`
+        ]
+      },
+      life: {
+        kicker: `নির্বাচিত বিভাগ • জীবন ও উৎপাদনশীলতা`,
+        title: `MANOBIQ Life`,
+        desc: `দৈনন্দিন জীবনে সময়ের সঠিক ব্যবহার, স্পষ্ট লক্ষ্য নির্ধারণ, মানসিক ভারসাম্য এবং জটিল পরিস্থিতিতে যুক্তিসঙ্গত সিদ্ধান্ত গ্রহণের ব্যবহারিক দিকনির্দেশনা তুলে ধরে এই বিভাগ।`,
+        note: `মূল উদ্দেশ্য: চিন্তা ও পরিকল্পনার মাধ্যমে ব্যক্তিগত উন্নয়ন এবং উৎপাদনশীল জীবন গড়ে তোলা।`,
+        topics: [
+          `ব্যক্তিগত উন্নয়ন ও আত্ম-সচেতনতা`,
+          `বাস্তবমুখী উৎপাদনশীলতা (Productivity)`,
+          `লক্ষ্য নির্ধারণ ও অগ্রাধিকার নির্বাচন`,
+          `সুচিন্তিত সিদ্ধান্ত গ্রহণ (Decision Making)`
+        ]
+      },
+      ai: {
+        kicker: `নির্বাচিত বিভাগ • বুদ্ধিমান প্রযুক্তি ও অটোমেশন`,
+        title: `MANOBIQ AI`,
+        desc: `কৃত্রিম বুদ্ধিমত্তা, AI এজেন্ট এবং অটোমেশন কীভাবে সাধারণ মানুষ ও পেশাজীবীদের দৈনন্দিন কাজ সহজ করতে পারে—তার স্পষ্ট ধারণা ও ধাপে ধাপে ব্যবহারিক টিউটোরিয়াল।`,
+        note: `মূল উদ্দেশ্য: প্রযুক্তির ভীতি বা জটিলতা দূর করে AI-কে বাস্তব কাজের সহায়ক হিসেবে গড়ে তোলা।`,
+        topics: [
+          `কৃত্রিম বুদ্ধিমত্তার (AI) মৌলিক ও ব্যবহারিক ধারণা`,
+          `AI এজেন্ট ও কাজের প্রবাহ`,
+          `দৈনন্দিন কাজের অটোমেশন`,
+          `সহজবোধ্য ব্যবহারিক AI টিউটোরিয়াল`
+        ]
+      },
+      labs: {
+        kicker: `নির্বাচিত বিভাগ • ভবিষ্যৎ পরিকল্পনা (আসন্ন উদ্যোগ)`,
+        title: `MANOBIQ Labs`,
+        desc: `MANOBIQ-এর দীর্ঘমেয়াদি উদ্ভাবনী স্বপ্ন। ভবিষ্যতে মানুষের শেখা ও কর্মদক্ষতা বাড়াতে সহায়ক AI টুলস, ওয়েব অ্যাপ্লিকেশন এবং মোবাইল অ্যাপ্লিকেশন তৈরির লক্ষ্যে এই বিভাগ পরিকল্পিত।`,
+        note: `স্বচ্ছতা নোট: এটি একটি ভবিষ্যৎ গবেষণা ও উন্নয়ন পরিকল্পনা—বর্তমানে কোনো অ্যাপ বা বাণিজ্যিক পণ্য চালু হয়েছে এমন দাবি করা হচ্ছে না।`,
+        topics: [
+          `ভবিষ্যতের সহায়ক AI টুলস (পরিকল্পনাধীন)`,
+          `ডিজিটাল লার্নিং ওয়েব অ্যাপ্লিকেশন`,
+          `মোবাইল অ্যাপ্লিকেশন ধারণা`,
+          `মানব-কেন্দ্রিক ডিজিটাল প্রোডাক্ট`
+        ]
+      }
+    };
+
+    const DEFAULT_HUB_STATE = {
+      selectedDivision: `mind`,
+      email: ``,
+      facebook: ``,
+      youtube: ``,
+      instagram: ``,
+      tiktok: ``,
+      linkedin: ``
+    };
+
+    let hubState = Object.assign({}, DEFAULT_HUB_STATE);
+
+    function selectDivision(divisionKey, shouldPersist) {
+      const data = DIVISIONS_DATA[divisionKey];
+      if (!data) return;
+
+      hubState.selectedDivision = divisionKey;
+
+      const cards = document.querySelectorAll('.division-card');
+      cards.forEach(function (card) {
+        const isMatch = card.getAttribute('data-division') === divisionKey;
+        card.classList.toggle('is-selected', isMatch);
+        card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+
+      const kickerEl = document.getElementById('spotlight-kicker');
+      const titleEl = document.getElementById('spotlight-title');
+      const descEl = document.getElementById('spotlight-desc');
+      const noteEl = document.getElementById('spotlight-note');
+      const topicsEl = document.getElementById('spotlight-topics');
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (noteEl) {
+        noteEl.textContent = ``;
+        const strong = document.createElement('strong');
+        const splitIdx = data.note.indexOf(':');
+        if (splitIdx !== -1) {
+          strong.textContent = data.note.slice(0, splitIdx + 1) + ` `;
+          noteEl.appendChild(strong);
+          noteEl.appendChild(document.createTextNode(data.note.slice(splitIdx + 1).trim()));
+        } else {
+          noteEl.textContent = data.note;
+        }
+      }
+      if (topicsEl) {
+        topicsEl.textContent = ``;
+        data.topics.forEach(function (topicText) {
+          const li = document.createElement('li');
+          li.className = 'topic-item';
+          const dot = document.createElement('span');
+          dot.className = 'topic-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          const txt = document.createElement('span');
+          txt.textContent = topicText;
+          li.appendChild(dot);
+          li.appendChild(txt);
+          topicsEl.appendChild(li);
+        });
+      }
+
+      if (shouldPersist !== false) {
+        persistState();
+      }
+    }
+
+    function applyPlaceholdersToUI() {
+      const emailDisplay = document.getElementById('display-email');
+      if (emailDisplay) {
+        emailDisplay.textContent = hubState.email.trim()
+          ? hubState.email.trim()
+          : `[অফিশিয়াল ইমেইল যুক্ত করা হবে — Placeholder]`;
+      }
+
+      const platforms = [
+        { key: `facebook`, label: `Facebook` },
+        { key: `youtube`, label: `YouTube` },
+        { key: `instagram`, label: `Instagram` },
+        { key: `tiktok`, label: `TikTok` },
+        { key: `linkedin`, label: `LinkedIn` }
+      ];
+
+      platforms.forEach(function (p) {
+        const handleEl = document.getElementById(`handle-${p.key}`);
+        const statusEl = document.getElementById(`status-${p.key}`);
+        const val = (hubState[p.key] || ``).trim();
+
+        if (handleEl) {
+          handleEl.textContent = val ? val : `[${p.label} লিংক যুক্ত করা হবে]`;
+        }
+        if (statusEl) {
+          statusEl.textContent = val ? `প্রস্তুত` : `প্লেসহোল্ডার`;
+          statusEl.classList.toggle('is-ready', Boolean(val));
+        }
+      });
+    }
+
+    function syncInputsFromState() {
+      const fields = [`email`, `facebook`, `youtube`, `instagram`, `tiktok`, `linkedin`];
+      fields.forEach(function (field) {
+        const inputEl = document.getElementById(`input-${field}`);
+        if (inputEl) {
+          inputEl.value = hubState[field] || ``;
+        }
+      });
+    }
+
+    function saveHubPlaceholders() {
+      const fields = [`email`, `facebook`, `youtube`, `instagram`, `tiktok`, `linkedin`];
+      fields.forEach(function (field) {
+        const inputEl = document.getElementById(`input-${field}`);
+        if (inputEl) {
+          hubState[field] = inputEl.value;
+        }
+      });
+
+      applyPlaceholdersToUI();
+      persistState();
+
+      const statusMsg = document.getElementById('save-status');
+      if (statusMsg) {
+        statusMsg.textContent = `প্রিভিউ হালনাগাদ হয়েছে।`;
+      }
+    }
+
+    function resetHubPlaceholders(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `প্লেসহোল্ডার রিসেট করুন`;
+
+      const currentDiv = hubState.selectedDivision || `mind`;
+      hubState = Object.assign({}, DEFAULT_HUB_STATE, { selectedDivision: currentDiv });
+      syncInputsFromState();
+      applyPlaceholdersToUI();
+      persistState();
+
+      const statusMsg = document.getElementById('save-status');
+      if (statusMsg) {
+        statusMsg.textContent = `সব তথ্য প্লেসহোল্ডার অবস্থায় ফিরিয়ে আনা হয়েছে।`;
+      }
+    }
+
+    function showSocialNote(platformKey) {
+      const feedback = document.getElementById('social-feedback');
+      if (!feedback) return;
+
+      const names = {
+        facebook: `Facebook`,
+        youtube: `YouTube`,
+        instagram: `Instagram`,
+        tiktok: `TikTok`,
+        linkedin: `LinkedIn`
+      };
+      const name = names[platformKey] || platformKey;
+      const val = (hubState[platformKey] || ``).trim();
+
+      feedback.hidden = false;
+      if (val) {
+        feedback.textContent = `${name} প্রোফাইল তথ্য: ${val} (নিরাপত্তা নীতির কারণে সরাসরি এক্সটার্নাল লিংক খোলা হয় না—অফিশিয়াল হ্যান্ডেলটি দেখে সার্চ করে অনুসরণ করুন)।`;
+      } else {
+        feedback.textContent = `${name} অ্যাকাউন্ট এখনো প্লেসহোল্ডার অবস্থায় রয়েছে। মালিক/সম্পাদক নিচের "প্লেসহোল্ডার সম্পাদনা" অংশ থেকে আসল তথ্য যুক্ত করতে পারবেন।`;
+      }
+    }
+
+    function copyBrandSummary() {
+      const feedback = document.getElementById('copy-feedback');
+      const emailText = hubState.email.trim()
+        ? hubState.email.trim()
+        : `[অফিশিয়াল ইমেইল যুক্ত করা হবে]`;
+
+      const summary = [
+        `MANOBIQ — Think Better. Live Smarter.`,
+        `বিভাগ: জ্ঞান, মানব উন্নয়ন ও প্রযুক্তি`,
+        `পরিচিতি: মানব উন্নয়ন, শিক্ষা, বিজ্ঞান ও কৃত্রিম বুদ্ধিমত্তা-কেন্দ্রিক একটি আধুনিক জ্ঞান ও প্রযুক্তি উদ্যোগ।`,
+        `পাঁচটি বিভাগ: MANOBIQ Mind • MANOBIQ Learn • MANOBIQ Life • MANOBIQ AI • MANOBIQ Labs (ভবিষ্যৎ উদ্যোগ)`,
+        `যোগাযোগ: ${emailText}`
+      ].join(`\n`);
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(summary).then(function () {
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.textContent = `MANOBIQ ব্র্যান্ড পরিচিতি ক্লিপবোর্ডে কপি করা হয়েছে।`;
+          }
+        }).catch(function () {
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.textContent = `স্বয়ংক্রিয় কপি করা যায়নি; ব্রাউজার অনুমতি দেয়নি।`;
+          }
+        });
+      } else if (feedback) {
+        feedback.hidden = false;
+        feedback.textContent = `এই ব্রাউজারে ক্লিপবোর্ড কপি সমর্থিত নয়।`;
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(hubState);
+        }
+      } catch (_err) {
+        // Ignore persistence error in standalone preview
+      }
+    }
+
+    async function initHub() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            hubState = Object.assign({}, DEFAULT_HUB_STATE, saved);
+          }
+        }
+      } catch (_err) {
+        // Fallback to default state
+      }
+
+      syncInputsFromState();
+      applyPlaceholdersToUI();
+      selectDivision(hubState.selectedDivision || `mind`, false);
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initHub);
+  </script>
+</body>
+</html>
